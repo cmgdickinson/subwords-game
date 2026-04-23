@@ -1,4 +1,4 @@
-
+from random import randint
 
 def get_word_list():
     word_list = []
@@ -9,6 +9,13 @@ def get_word_list():
     
     return word_list
 
+def random_two_words(word_list):
+    word_index_1 = randint(0, len(word_list) - 1)
+    word_index_2 = randint(0, len(word_list) - 1)
+    word_1 = word_list[word_index_1]
+    word_2 = word_list[word_index_2]
+    random_words = [word_1, word_2]
+    return random_words
 
 
 
