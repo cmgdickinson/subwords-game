@@ -50,8 +50,25 @@ def check_user_guess(word, subwords):
 
 
 def main():
-    print("Hello from wordgame!")
+    word_list = get_word_list()
+    start_words = random_two_words(word_list)
+    print("Find all the subwords of " + start_words[0] + " " + start_words[1])
+    subwords = find_subwords(start_words, 3)
+    while True:
+        guess = str(input("Type a subword: "))
+        if guess == "q":
+            break
+        elif not guess.isalpha():
+            print("Your word must be letters only.")
+            continue
+        elif len(guess) < 3:
+            print("Your guess is too short.")
+            continue
 
+        if check_user_guess(guess, subwords):
+            print("That is a subword!")
+        else:
+            print("That is not a subword. Try again.")
 
 if __name__ == "__main__":
     main()

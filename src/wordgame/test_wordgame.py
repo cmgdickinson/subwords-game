@@ -1,7 +1,7 @@
 import unittest
 
 from wordgame import get_word_list, random_two_words, find_subwords
-from wordgame import get_user_guess, check_user_guess
+from wordgame import check_user_guess
 
 class TestWordList(unittest.TestCase):
     
