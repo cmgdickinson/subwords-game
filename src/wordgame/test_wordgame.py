@@ -45,6 +45,5 @@ class TestFindSubwords(unittest.TestCase):
 
     def test_subwords_are_sensible(self):
         subwords = find_subwords(["at", "e"])
-        self.assertEqual(subwords, ["a", "at", "ate", "eat", "tea"])
-
+        self.assertEqual(subwords, ["ate", "eat", "tea"])
 

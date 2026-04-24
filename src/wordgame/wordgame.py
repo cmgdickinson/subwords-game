@@ -27,8 +27,7 @@ def find_subwords(words):
     word_string = ""
     for word in words:
         word_string = word_string + word
-    print("wordstring is, "+ word_string)
-    for i in range(0, len(word_string) + 1):
+    for i in range(3, len(word_string) + 1):
         perms = permutations(word_string, i)
         for perm in perms:
             perm = list(perm)
@@ -38,6 +37,7 @@ def find_subwords(words):
     for p in all_perms:
         if p in word_list:
             subwords.append(p)
+    subwords.sort()
     return subwords
 
 
