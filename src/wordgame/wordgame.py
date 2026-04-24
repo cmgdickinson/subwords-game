@@ -1,3 +1,4 @@
+from itertools import permutations
 from random import randint
 
 def get_word_list():
@@ -6,6 +7,7 @@ def get_word_list():
     for line in wordfile:
         word = line.rstrip()
         word_list.append(word)
+    wordfile.close()
     
     return word_list
 
@@ -17,8 +19,24 @@ def random_two_words(word_list):
     random_words = [word_1, word_2]
     return random_words
 
-
-
+def find_subwords(words):
+    all_perms = []
+    subwords = []
+    word_list = get_word_list()
+    word_string = ""
+    for word in words:
+        word_string = word_string.join(word)
+    for i in range(0, len(word_string) + 1):
+        perms = permutations(word_string, i)
+        for perm in perms:
+            perm = list(perm)
+            perm = "".join(perm)
+            all_perms.append(perm)
+    # If the permutation is a word, add it to the subwords list. Unfortunately the words list is way too inclusive
+    for p in all_perms:
+        if p in word_list:
+            subwords.append(p)
+    return subwords
 
 
 
