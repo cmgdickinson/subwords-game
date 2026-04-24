@@ -27,7 +27,7 @@ def find_subwords(words):
     word_string = ""
     for word in words:
         word_string = word_string + word
-    for i in range(3, len(word_string) + 1):
+    for i in range(3, 6):
         perms = permutations(word_string, i)
         for perm in perms:
             perm = list(perm)
@@ -47,13 +47,11 @@ def check_user_guess(word, subwords):
     return is_a_subword
 
 
-
-
 def main():
     word_list = get_word_list()
     start_words = random_two_words(word_list)
     print("Find all the subwords of " + start_words[0] + " " + start_words[1])
-    subwords = find_subwords(start_words, 3)
+    subwords = find_subwords(start_words)
     while True:
         guess = str(input("Type a subword: "))
         if guess == "q":
