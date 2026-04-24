@@ -19,7 +19,7 @@ def random_two_words(word_list):
     random_words = [word_1, word_2]
     return random_words
 
-'''Given a list of 0 or more words, find all the subwords of length 3 or more'''
+'''Given a list of 0 or more words, find all the subwords of length 3 to 6'''
 def find_subwords(words):
     all_perms = []
     subwords = []
@@ -47,10 +47,23 @@ def check_user_guess(word, subwords):
     return is_a_subword
 
 
+'''Update the list of subwords the user has found.'''
+def subword_found(subword, subwords_found):
+    if subword not in subwords_found:
+        print("That is a subword!")
+        subwords_found.append(subword)
+    else:
+        print("You've found this subword already.")
+    
+    return(subwords_found)
+
+
+
 def main():
     word_list = get_word_list()
     start_words = random_two_words(word_list)
     print("Find all the subwords of " + start_words[0] + " " + start_words[1])
+    subwords_found = []
     subwords = find_subwords(start_words)
     while True:
         guess = str(input("Type a subword: "))
@@ -64,7 +77,7 @@ def main():
             continue
 
         if check_user_guess(guess, subwords):
-            print("That is a subword!")
+            subwords_found = subword_found(guess, subwords_found)
         else:
             print("That is not a subword. Try again.")
 
