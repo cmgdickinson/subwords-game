@@ -41,6 +41,10 @@ def find_subwords(words):
     return subwords
 
 
+'''Check whether the user's guess is a subword'''
+def check_user_guess(word, subwords):
+    is_a_subword = word in subwords
+    return is_a_subword
 
 
 
