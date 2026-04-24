@@ -19,7 +19,7 @@ def random_two_words(word_list):
     random_words = [word_1, word_2]
     return random_words
 
-'''Given a list of 0 or more words, find all the subwords of length 3 to 6'''
+'''Given a list of 0 or more words, find all the subwords of length 3 to 5'''
 def find_subwords(words):
     all_perms = []
     subwords = []
