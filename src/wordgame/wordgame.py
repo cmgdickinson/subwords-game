@@ -1,14 +1,16 @@
 from itertools import permutations
 from random import randint
 
+'''Get a list of English words of length 3 or more'''
 def get_word_list():
     word_list = []
     wordfile = open("google-10000-english-no-swears.txt", "r")
     for line in wordfile:
         word = line.rstrip()
-        word_list.append(word)
+        if len(word) >= 3:
+            word_list.append(word)
     wordfile.close()
-    
+
     return word_list
 
 def random_two_words(word_list):
@@ -41,6 +43,43 @@ def find_subwords(words):
     return subwords
 
 
+'''Find subwords of given words by checking each word in the wordlist against given words'''
+def efficient_find_subwords(words):
+    # Remove words that are too short
+    word_list = get_word_list()
+    # for word in word_list:
+    #     if len(word) < 3:
+    #         word_list.remove(word)
+    subwords = []
+    given_word_letters = {}
+    word_string = ""
+    # Count how many of each letter there are in the given words
+    for word in words:
+        word_string = word_string + word
+    for letter in word_string:
+        given_word_letters[letter] = given_word_letters.get(letter, 0) + 1
+    # Do the same for each word in the wordlist
+    for word in word_list:
+        wordlist_letters = {}
+        for letter in word:
+            wordlist_letters[letter] = wordlist_letters.get(letter, 0) + 1
+        # Check whether the letters of the word are a subset of the letters of the given words.
+        # If so, add it to the list of subwords.
+        key_count = 0
+        for key in wordlist_letters:
+            if key in given_word_letters:
+                if wordlist_letters[key] <= given_word_letters[key]:
+                    key_count += 1
+                else:
+                    break
+            else:
+                break
+        if key_count == len(wordlist_letters):
+            subwords.append(word)
+
+    return subwords
+
+
 '''Check whether the user's guess is a subword'''
 def check_user_guess(word, subwords):
     is_a_subword = word in subwords
@@ -52,7 +91,7 @@ def main():
     start_words = random_two_words(word_list)
     print("Find all the subwords of " + start_words[0] + " " + start_words[1])
     subwords_found = []
-    subwords = find_subwords(start_words)
+    subwords = efficient_find_subwords(start_words)
     num_remaining = len(subwords)
     while num_remaining > 0:
         guess = str(input("Type a subword: "))
@@ -77,6 +116,7 @@ def main():
             print("That is not a subword. Try again.")
     if num_remaining == 0:
         print("You have found all the subwords!")
+        
 
 if __name__ == "__main__":
     main()
