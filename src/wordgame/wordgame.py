@@ -86,6 +86,13 @@ def check_user_guess(word, subwords):
     return is_a_subword
 
 
+def subwords_remaining(subwords, subwords_found):
+    remaining = subwords
+    for word in subwords_found:
+        remaining.remove(word)
+    return remaining
+
+
 def main():
     word_list = get_word_list()
     start_words = random_two_words(word_list)
@@ -114,9 +121,13 @@ def main():
                 print("You've found this subword already.")
         else:
             print("That is not a subword. Try again.")
+    # If user quits before finding all subwords, give them the remaining subwords.
     if num_remaining == 0:
         print("You have found all the subwords!")
-        
+    else:
+        remaining = subwords_remaining(subwords, subwords_found)
+        print("These are the subwords you didn't find: ")
+        print(remaining)
 
 if __name__ == "__main__":
     main()
