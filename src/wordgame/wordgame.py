@@ -47,18 +47,6 @@ def check_user_guess(word, subwords):
     return is_a_subword
 
 
-'''Update the list of subwords the user has found.'''
-def subword_found(subword, subwords_found):
-    if subword not in subwords_found:
-        print("That is a subword!")
-        subwords_found.append(subword)
-    else:
-        print("You've found this subword already.")
-    
-    return(subwords_found)
-
-
-
 def main():
     word_list = get_word_list()
     start_words = random_two_words(word_list)
@@ -77,7 +65,11 @@ def main():
             continue
 
         if check_user_guess(guess, subwords):
-            subwords_found = subword_found(guess, subwords_found)
+            if guess not in subwords_found:
+                print("That is a subword!")
+                subwords_found.append(guess)
+            else:
+                print("You've found this subword already.")
         else:
             print("That is not a subword. Try again.")
 
