@@ -2,9 +2,9 @@ from itertools import permutations
 from random import randint
 
 '''Get a list of English words of length 3 or more'''
-def get_word_list():
+def get_word_list(filename = "google-10000-english-no-swears.txt"):
     word_list = []
-    wordfile = open("google-10000-english-no-swears.txt", "r")
+    wordfile = open(filename, "r")
     for line in wordfile:
         word = line.rstrip()
         if len(word) >= 3:
@@ -22,10 +22,9 @@ def random_two_words(word_list):
     return random_words
 
 '''Given a list of 0 or more words, find all the subwords of length 3 to 5'''
-def find_subwords(words):
+def find_subwords(words, word_list):
     all_perms = []
     subwords = []
-    word_list = get_word_list()
     word_string = ""
     for word in words:
         word_string = word_string + word
@@ -44,12 +43,7 @@ def find_subwords(words):
 
 
 '''Find subwords of given words by checking each word in the wordlist against given words'''
-def efficient_find_subwords(words):
-    # Remove words that are too short
-    word_list = get_word_list()
-    # for word in word_list:
-    #     if len(word) < 3:
-    #         word_list.remove(word)
+def efficient_find_subwords(words, word_list):
     subwords = []
     given_word_letters = {}
     word_string = ""
@@ -90,15 +84,18 @@ def subwords_remaining(subwords, subwords_found):
     remaining = subwords
     for word in subwords_found:
         remaining.remove(word)
+    remaining.sort()
     return remaining
 
 
 def main():
     word_list = get_word_list()
+    long_word_list = get_word_list("words_alpha.txt")
     start_words = random_two_words(word_list)
     print("Find all the subwords of " + start_words[0] + " " + start_words[1])
     subwords_found = []
-    subwords = efficient_find_subwords(start_words)
+    subwords = efficient_find_subwords(start_words, word_list)
+    extra_subwords = efficient_find_subwords(start_words, long_word_list)
     num_remaining = len(subwords)
     while num_remaining > 0:
         guess = str(input("Type a subword: "))
@@ -120,7 +117,10 @@ def main():
             else:
                 print("You've found this subword already.")
         else:
-            print("That is not a subword. Try again.")
+            if check_user_guess(guess, extra_subwords):
+                print("This is an uncommon word! It won't be counted towards your score.")
+            else:
+                print("That is not a subword. Try again.")
     # If user quits before finding all subwords, give them the remaining subwords.
     if num_remaining == 0:
         print("You have found all the subwords!")

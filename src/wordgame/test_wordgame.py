@@ -40,7 +40,8 @@ class TestRandomTwoWords(unittest.TestCase):
 class TestFindSubwords(unittest.TestCase):
 
     def test_subwords_list_not_empty(self):
-        subwords = find_subwords(["i", "am"])
+        word_list = get_word_list()
+        subwords = find_subwords(["i", "am"], word_list)
         try:
             word = subwords[0]
         except IndexError:
@@ -48,21 +49,23 @@ class TestFindSubwords(unittest.TestCase):
 
 
     def test_all_subwords_are_in_word_list(self):
-        subwords = find_subwords(["test", "am"])
         word_list = get_word_list()
+        subwords = find_subwords(["test", "am"], word_list)
         for word in subwords:
             assert word in word_list
 
 
     def test_subwords_are_sensible(self):
-        subwords = find_subwords(["at", "e"])
+        word_list = get_word_list()
+        subwords = find_subwords(["at", "e"], word_list)
         self.assertEqual(subwords, ["ate", "eat", "tea"])
 
 
 class TestEfficientFindSubwords(unittest.TestCase):
 
     def test_subwords_list_not_empty(self):
-        subwords = efficient_find_subwords(["i", "am"])
+        word_list = get_word_list()
+        subwords = efficient_find_subwords(["i", "am"], word_list)
         try:
             word = subwords[0]
         except IndexError:
@@ -70,14 +73,16 @@ class TestEfficientFindSubwords(unittest.TestCase):
 
 
     def test_all_subwords_are_in_word_list(self):
-        subwords = efficient_find_subwords(["test", "am"])
+        word_list = get_word_list()
+        subwords = efficient_find_subwords(["test", "am"], word_list)
         word_list = get_word_list()
         for word in subwords:
             assert word in word_list
 
 
     def test_subwords_are_sensible(self):
-        subwords = efficient_find_subwords(["at", "e"])
+        word_list = get_word_list()
+        subwords = efficient_find_subwords(["at", "e"], word_list)
         subwords.sort()
         self.assertEqual(subwords, ["ate", "eat", "tea"])
 
