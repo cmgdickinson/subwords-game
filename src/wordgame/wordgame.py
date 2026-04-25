@@ -53,7 +53,8 @@ def main():
     print("Find all the subwords of " + start_words[0] + " " + start_words[1])
     subwords_found = []
     subwords = find_subwords(start_words)
-    while True:
+    num_remaining = len(subwords)
+    while num_remaining > 0:
         guess = str(input("Type a subword: "))
         if guess == "q":
             break
@@ -68,10 +69,14 @@ def main():
             if guess not in subwords_found:
                 print("That is a subword!")
                 subwords_found.append(guess)
+                num_remaining -= 1
+                print("Number of subwords left to find: ", num_remaining)
             else:
                 print("You've found this subword already.")
         else:
             print("That is not a subword. Try again.")
+    if num_remaining == 0:
+        print("You have found all the subwords!")
 
 if __name__ == "__main__":
     main()
