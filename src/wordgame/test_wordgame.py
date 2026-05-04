@@ -6,10 +6,7 @@ class TestWordList(unittest.TestCase):
     
     def test_wordlist_not_empty(self):
         word_list = get_word_list()
-        try:
-            word = word_list[0]
-        except IndexError:
-            assert False, "Word list is empty"
+        self.assertGreater(len(word_list), 0, "Word list is empty")
 
 
     def test_no_short_words(self):
@@ -41,10 +38,7 @@ class TestFindSubwords(unittest.TestCase):
     def test_subwords_list_not_empty(self):
         word_list = get_word_list()
         subwords = find_subwords(["i", "am"], word_list)
-        try:
-            word = subwords[0]
-        except IndexError:
-            assert False, "Word list is empty"
+        self.assertGreater(len(subwords), 0, "Subwords list is empty")
 
 
     def test_all_subwords_are_in_word_list(self):
@@ -65,10 +59,7 @@ class TestEfficientFindSubwords(unittest.TestCase):
     def test_subwords_list_not_empty(self):
         word_list = get_word_list()
         subwords = efficient_find_subwords(["i", "am"], word_list)
-        try:
-            word = subwords[0]
-        except IndexError:
-            assert False, "Word list is empty"
+        self.assertGreater(len(subwords), 0, "Subwords list is empty")
 
 
     def test_all_subwords_are_in_word_list(self):
