@@ -7,13 +7,11 @@ _HERE = Path(__file__).parent
 def get_word_list(filename = "google-10000-english-no-swears.txt"):
     '''Get a list of English words of length 3 or more'''
     word_list = []
-    wordfile = open(_HERE / filename, "r")
-    for line in wordfile:
-        word = line.rstrip()
-        if len(word) >= 3:
-            word_list.append(word)
-    wordfile.close()
-
+    with open(_HERE / filename, "r") as wordfile:
+        for line in wordfile:
+            word = line.rstrip()
+            if len(word) >= 3:
+                word_list.append(word)
     return word_list
 
 def random_two_words(word_list):
