@@ -90,3 +90,10 @@ class TestRemainingSubwords(unittest.TestCase):
         subwords = ["ate", "eat", "tea"]
         subwords_found = ["ate", "tea"]
         self.assertEqual(["eat"], subwords_remaining(subwords, subwords_found))
+
+
+    def test_does_not_mutate_input(self):
+        subwords = ["ate", "eat", "tea"]
+        subwords_found = ["ate", "tea"]
+        subwords_remaining(subwords, subwords_found)
+        self.assertEqual(["ate", "eat", "tea"], subwords)
