@@ -19,24 +19,38 @@ class WordGameApp:
         self.root.minsize(400, 400)
         self.root.config(bg=BG)
 
-        word_list = get_word_list()
-        long_word_list = get_word_list("words_alpha.txt")
-        self.start_words = random_two_words(word_list)
-        self.subwords = efficient_find_subwords(self.start_words, word_list)
-        self.extra_subwords = efficient_find_subwords(self.start_words, long_word_list)
-        self.subwords_found = []
+        self.word_list = get_word_list()
+        self.long_word_list = get_word_list("words_alpha.txt")
 
+        self._new_game()
         self._build_ui()
 
-    def _build_ui(self):
-        pad = {"padx": 16, "pady": 8}
+    def _new_game(self):
+        self.start_words = random_two_words(self.word_list)
+        self.subwords = set(efficient_find_subwords(self.start_words, self.word_list))
+        self.extra_subwords = set(efficient_find_subwords(self.start_words, self.long_word_list))
+        self.subwords_found = []
 
+    def _build_ui(self):
+        self._build_header()
+        self._build_word_list()
+        self._build_input()
+
+        self.feedback_var = tk.StringVar(value="Type a word and press Enter.")
+        self.feedback_label = tk.Label(
+            self.root, textvariable=self.feedback_var,
+            font=("Helvetica", 13), bg=BG, fg=FG_MUTED,
+        )
+        self.feedback_label.pack(fill=tk.X, padx=16, pady=8)
+        self.root.bind("<Configure>", self._on_resize)
+
+    def _build_header(self):
         tk.Label(
             self.root,
             text=f"Find all subwords of:  {self.start_words[0]}  {self.start_words[1]}",
             font=("Helvetica", 18, "bold"),
             bg=BG, fg=FG,
-        ).pack(**pad)
+        ).pack(padx=16, pady=8)
 
         self.remaining_var = tk.StringVar(value=self._remaining_text())
         tk.Label(
@@ -50,8 +64,9 @@ class WordGameApp:
             font=("Helvetica", 13), bg=BG, fg=FG,
         ).pack()
 
+    def _build_word_list(self):
         list_frame = tk.Frame(self.root, bg=BG)
-        list_frame.pack(fill=tk.BOTH, expand=True, **pad)
+        list_frame.pack(fill=tk.BOTH, expand=True, padx=16, pady=8)
         scrollbar = tk.Scrollbar(list_frame, orient=tk.VERTICAL)
         self.found_list = tk.Listbox(
             list_frame, width=30, height=10, font=("Helvetica", 14),
@@ -63,8 +78,9 @@ class WordGameApp:
         self.found_list.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scrollbar.pack(side=tk.LEFT, fill=tk.Y)
 
+    def _build_input(self):
         input_frame = tk.Frame(self.root, bg=BG)
-        input_frame.pack(**pad)
+        input_frame.pack(padx=16, pady=8)
         self.entry = tk.Entry(
             input_frame, font=("Helvetica", 14), width=20,
             bg=BG_LIGHT, fg=FG, insertbackground=FG,
@@ -78,14 +94,6 @@ class WordGameApp:
             relief=tk.FLAT, padx=8, command=self._give_up,
         )
         self.give_up_btn.pack(side=tk.LEFT)
-
-        self.feedback_var = tk.StringVar(value="Type a word and press Enter.")
-        self.feedback_label = tk.Label(
-            self.root, textvariable=self.feedback_var,
-            font=("Helvetica", 13), bg=BG, fg=FG_MUTED,
-        )
-        self.feedback_label.pack(fill=tk.X, **pad)
-        self.root.bind("<Configure>", self._on_resize)
 
     def _on_resize(self, _event):
         self.feedback_label.config(wraplength=self.root.winfo_width() - 32)
@@ -132,7 +140,7 @@ class WordGameApp:
         if won:
             self._set_feedback("You found all the subwords! Well done.", ACCENT)
         else:
-            remaining = subwords_remaining(self.subwords, self.subwords_found)
+            remaining = subwords_remaining(list(self.subwords), self.subwords_found)
             self.found_list.delete(0, tk.END)
             for word in remaining:
                 self.found_list.insert(tk.END, word)
