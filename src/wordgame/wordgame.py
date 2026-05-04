@@ -1,8 +1,8 @@
 from itertools import permutations
 from random import randint
 
-'''Get a list of English words of length 3 or more'''
 def get_word_list(filename = "google-10000-english-no-swears.txt"):
+    '''Get a list of English words of length 3 or more'''
     word_list = []
     wordfile = open(filename, "r")
     for line in wordfile:
@@ -21,8 +21,8 @@ def random_two_words(word_list):
     random_words = [word_1, word_2]
     return random_words
 
-'''Given a list of 0 or more words, find all the subwords of length 3 to 5'''
 def find_subwords(words, word_list):
+    '''Given a list of 0 or more words, find all the subwords of length 3 to 5'''
     all_perms = []
     subwords = []
     word_string = ""
@@ -42,8 +42,8 @@ def find_subwords(words, word_list):
     return subwords
 
 
-'''Find subwords of given words by checking each word in the wordlist against given words'''
 def efficient_find_subwords(words, word_list):
+    '''Find subwords of given words by checking each word in the wordlist against given words'''
     subwords = []
     given_word_letters = {}
     word_string = ""
@@ -74,8 +74,8 @@ def efficient_find_subwords(words, word_list):
     return subwords
 
 
-'''Check whether the user's guess is a subword'''
 def check_user_guess(word, subwords):
+    '''Check whether the user's guess is a subword'''
     is_a_subword = word in subwords
     return is_a_subword
 
