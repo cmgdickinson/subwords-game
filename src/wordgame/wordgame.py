@@ -23,6 +23,9 @@ def random_two_words(word_list):
 
 def find_subwords(words, word_list):
     '''Given a list of 0 or more words, find all the subwords of length 3 to 5'''
+    # Brute-force approach: generate every permutation of the input letters at
+    # lengths 3–5, then check each against the word list. Kept as a reference
+    # implementation; use efficient_find_subwords for gameplay.
     all_perms = []
     subwords = []
     word_string = ""
@@ -57,8 +60,10 @@ def efficient_find_subwords(words, word_list):
         wordlist_letters = {}
         for letter in word:
             wordlist_letters[letter] = wordlist_letters.get(letter, 0) + 1
-        # Check whether the letters of the word are a subset of the letters of the given words.
-        # If so, add it to the list of subwords.
+        # A word is a valid subword if every letter it needs appears in the
+        # given words at least as many times. We count matching keys and break
+        # early on the first failure; if every key passed, key_count equals
+        # the total number of distinct letters in the candidate word.
         key_count = 0
         for key in wordlist_letters:
             if key in given_word_letters:
@@ -90,6 +95,9 @@ def subwords_remaining(subwords, subwords_found):
 
 def main():
     word_list = get_word_list()
+    # A larger dictionary used only to recognise uncommon guesses — valid
+    # English words that don't appear in the common list and so don't count
+    # toward the player's score.
     long_word_list = get_word_list("words_alpha.txt")
     start_words = random_two_words(word_list)
     print("Find all the subwords of " + start_words[0] + " " + start_words[1])
