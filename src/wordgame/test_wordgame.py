@@ -65,7 +65,6 @@ class TestEfficientFindSubwords(unittest.TestCase):
     def test_all_subwords_are_in_word_list(self):
         word_list = get_word_list()
         subwords = efficient_find_subwords(["test", "am"], word_list)
-        word_list = get_word_list()
         for word in subwords:
             assert word in word_list
 
