@@ -82,7 +82,7 @@ def check_user_guess(word, subwords):
 
 
 def subwords_remaining(subwords, subwords_found):
-    remaining = subwords
+    remaining = list(subwords)
     for word in subwords_found:
         remaining.remove(word)
     remaining.sort()
