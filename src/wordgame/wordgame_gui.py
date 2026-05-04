@@ -1,7 +1,6 @@
 import tkinter as tk
 
-from wordgame import (get_word_list, random_two_words, efficient_find_subwords,
-                      check_user_guess, subwords_remaining)
+from wordgame import get_word_list, random_two_words, efficient_find_subwords, subwords_remaining
 
 BG        = "#00695C"  # deep teal
 BG_LIGHT  = "#00897B"  # lighter teal for listbox and entry
@@ -108,7 +107,7 @@ class WordGameApp:
             self._set_feedback("Your guess is too short.", FG_WRONG)
             return
 
-        if check_user_guess(guess, self.subwords):
+        if guess in self.subwords:
             if guess in self.subwords_found:
                 self._set_feedback(f"You've already found '{guess}'.", FG_WARN)
             else:
@@ -119,7 +118,7 @@ class WordGameApp:
                     self._finish(won=True)
                 else:
                     self._set_feedback(f"'{guess}' is a subword!", ACCENT)
-        elif check_user_guess(guess, self.extra_subwords):
+        elif guess in self.extra_subwords:
             self._set_feedback(f"'{guess}' is a valid but uncommon word — it won't count.", FG_WARN)
         else:
             self._set_feedback(f"'{guess}' is not a subword. Try again.", FG_WRONG)

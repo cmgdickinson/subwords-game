@@ -51,11 +51,6 @@ def efficient_find_subwords(words, word_list):
     return [word for word in word_list if not (Counter(word) - given_counter)]
 
 
-def check_user_guess(word, subwords):
-    '''Check whether the user's guess is a subword'''
-    is_a_subword = word in subwords
-    return is_a_subword
-
 
 def subwords_remaining(subwords, subwords_found):
     remaining = list(subwords)
@@ -88,7 +83,7 @@ def main():
             print("Your guess is too short.")
             continue
 
-        if check_user_guess(guess, subwords):
+        if guess in subwords:
             if guess not in subwords_found:
                 print("That is a subword!")
                 subwords_found.append(guess)
@@ -97,7 +92,7 @@ def main():
             else:
                 print("You've found this subword already.")
         else:
-            if check_user_guess(guess, extra_subwords):
+            if guess in extra_subwords:
                 print("This is an uncommon word! It won't be counted towards your score.")
             else:
                 print("That is not a subword. Try again.")

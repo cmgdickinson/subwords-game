@@ -1,7 +1,6 @@
 import unittest
 
-from wordgame import get_word_list, random_two_words, find_subwords
-from wordgame import check_user_guess, efficient_find_subwords, subwords_remaining
+from wordgame import get_word_list, random_two_words, find_subwords, efficient_find_subwords, subwords_remaining
 
 class TestWordList(unittest.TestCase):
     
@@ -86,17 +85,6 @@ class TestEfficientFindSubwords(unittest.TestCase):
         subwords.sort()
         self.assertEqual(subwords, ["ate", "eat", "tea"])
 
-
-class TestUserWord(unittest.TestCase):
-
-    def test_subword_returns_true(self):
-        subwords = ["ate", "eat", "tea"]
-        self.assertTrue(check_user_guess("eat", subwords))
-
-    
-    def test_not_subword_returns_false(self):
-        subwords = ["ate", "eat", "tea"]
-        self.assertFalse(check_user_guess("hello", subwords))
 
 
 class TestRemainingSubwords(unittest.TestCase):
