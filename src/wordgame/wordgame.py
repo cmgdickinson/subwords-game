@@ -1,10 +1,13 @@
 from itertools import permutations
+from pathlib import Path
 from random import randint
+
+_HERE = Path(__file__).parent
 
 def get_word_list(filename = "google-10000-english-no-swears.txt"):
     '''Get a list of English words of length 3 or more'''
     word_list = []
-    wordfile = open(filename, "r")
+    wordfile = open(_HERE / filename, "r")
     for line in wordfile:
         word = line.rstrip()
         if len(word) >= 3:
