@@ -1,3 +1,4 @@
+from collections import Counter
 from itertools import permutations
 from pathlib import Path
 from random import sample
@@ -43,36 +44,11 @@ def find_subwords(words, word_list):
 
 def efficient_find_subwords(words, word_list):
     '''Find subwords of given words by checking each word in the wordlist against given words'''
-    subwords = []
-    given_word_letters = {}
-    word_string = ""
-    # Count how many of each letter there are in the given words
-    for word in words:
-        word_string = word_string + word
-    for letter in word_string:
-        given_word_letters[letter] = given_word_letters.get(letter, 0) + 1
-    # Do the same for each word in the wordlist
-    for word in word_list:
-        wordlist_letters = {}
-        for letter in word:
-            wordlist_letters[letter] = wordlist_letters.get(letter, 0) + 1
-        # A word is a valid subword if every letter it needs appears in the
-        # given words at least as many times. We count matching keys and break
-        # early on the first failure; if every key passed, key_count equals
-        # the total number of distinct letters in the candidate word.
-        key_count = 0
-        for key in wordlist_letters:
-            if key in given_word_letters:
-                if wordlist_letters[key] <= given_word_letters[key]:
-                    key_count += 1
-                else:
-                    break
-            else:
-                break
-        if key_count == len(wordlist_letters):
-            subwords.append(word)
-
-    return subwords
+    given_counter = Counter("".join(words))
+    # Counter subtraction keeps only positive remainders, so if a candidate
+    # word needs more of any letter than the given words provide, the result
+    # is non-empty (truthy). An empty result means all letters are available.
+    return [word for word in word_list if not (Counter(word) - given_counter)]
 
 
 def check_user_guess(word, subwords):
